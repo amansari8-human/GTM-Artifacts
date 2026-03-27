@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample Outreach Strategy — 90 Days Example — Executive AI Strategy Workshop</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --color-bg: #ffffff;
+  --color-bg-secondary: #f5f4f0;
+  --color-text-primary: #1a1a18;
+  --color-text-secondary: #5c5b56;
+  --color-text-tertiary: #9c9a92;
+  --color-border: rgba(0,0,0,0.10);
+  --color-border-md: rgba(0,0,0,0.18);
+  --radius-md: 10px;
+  --font-sans: 'DM Sans', 'Helvetica Neue', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #18181a;
+    --color-bg-secondary: #222224;
+    --color-text-primary: #e8e6de;
+    --color-text-secondary: #9c9a92;
+    --color-text-tertiary: #5c5b56;
+    --color-border: rgba(255,255,255,0.08);
+    --color-border-md: rgba(255,255,255,0.14);
+  }
+  .t1 { background: #085041 !important; color: #9FE1CB !important; }
+  .t2 { background: #3C3489 !important; color: #CECBF6 !important; }
+  .senior { background: #2C2C2A !important; color: #B4B2A9 !important; }
+  .ph1 { background: #063d2e !important; }
+  .ph2 { background: #28205a !important; }
+  .ph3 { background: #4a1b0c !important; }
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+body { font-family: var(--font-sans); background: var(--color-bg); color: var(--color-text-primary); min-height: 100vh; }
+header { padding: 28px 32px 0; border-bottom: 0.5px solid var(--color-border); display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.header-title { font-size: 18px; font-weight: 600; letter-spacing: -.02em; padding-bottom: 6px; }
+.header-sub { font-size: 12px; color: var(--color-text-tertiary); padding-bottom: 16px; }
+.tabs { display: flex; }
+.tab { padding: 12px 20px; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--color-text-secondary); border: none; background: none; border-bottom: 2px solid transparent; transition: all .15s; font-family: var(--font-sans); }
+.tab.active { color: var(--color-text-primary); border-bottom-color: var(--color-text-primary); }
+.tab:hover:not(.active) { color: var(--color-text-primary); }
+main { padding: 24px 32px 48px; max-width: 1100px; }
+.panel { display: none; }
+.panel.active { display: block; }
+.summary-bar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+.stat-card { background: var(--color-bg-secondary); border-radius: var(--radius-md); padding: 12px 18px; flex: 1; min-width: 90px; }
+.stat-card .num { font-size: 24px; font-weight: 600; color: var(--color-text-primary); letter-spacing: -.02em; }
+.stat-card .lbl { font-size: 11px; color: var(--color-text-tertiary); margin-top: 3px; }
+.vert-grid { display: flex; flex-direction: column; gap: 8px; }
+.vert-row { background: var(--color-bg); border: 0.5px solid var(--color-border); border-radius: var(--radius-md); padding: 13px 16px; cursor: pointer; transition: border-color .15s; }
+.vert-row:hover, .vert-row.open { border-color: var(--color-border-md); }
+.vert-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.vert-name { font-size: 13px; font-weight: 500; }
+.vert-meta { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.tier-pill { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500; }
+.t1 { background: #E1F5EE; color: #085041; }
+.t2 { background: #EEEDFE; color: #3C3489; }
+.senior { background: #F1EFE8; color: #444441; }
+.count-badge { font-size: 11px; color: var(--color-text-tertiary); }
+.contact-table { display: none; margin-top: 12px; border-top: 0.5px solid var(--color-border); padding-top: 10px; }
+.contact-table.open { display: block; }
+.contact-row { display: flex; gap: 10px; align-items: flex-start; padding: 7px 0; border-bottom: 0.5px solid var(--color-border); font-size: 12px; flex-wrap: wrap; }
+.contact-row:last-child { border-bottom: none; }
+.c-name { font-weight: 500; min-width: 130px; color: var(--color-text-primary); }
+.c-title { color: var(--color-text-secondary); flex: 1; min-width: 140px; }
+.c-org { color: var(--color-text-tertiary); min-width: 130px; text-align: right; font-size: 11px; }
+.cadence-wrap { overflow-x: auto; }
+.cadence-grid { min-width: 680px; }
+.phase-hdr { display: flex; gap: 3px; padding-left: 114px; margin-bottom: 4px; }
+.phase-cell { font-size: 10px; font-weight: 500; padding: 4px 8px; border-radius: 4px; text-align: center; }
+.ph1 { background: #E1F5EE; color: #0F6E56; flex: 4; }
+.ph2 { background: #EEEDFE; color: #534AB7; flex: 5; }
+.ph3 { background: #FAECE7; color: #993C1D; flex: 4; }
+.week-hdr { display: flex; gap: 3px; padding-left: 114px; margin-bottom: 8px; }
+.wk { font-size: 10px; color: var(--color-text-tertiary); text-align: center; flex: 1; }
+.cad-row { display: flex; gap: 3px; align-items: center; margin-bottom: 5px; }
+.cad-lbl { font-size: 11px; font-weight: 500; width: 110px; min-width: 110px; color: var(--color-text-secondary); text-align: right; padding-right: 8px; line-height: 1.3; }
+.cad-cell { flex: 1; height: 30px; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.cad-cell.has-touch { cursor: pointer; }
+.cad-cell.has-touch:hover { background: var(--color-bg-secondary); }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.tier-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 12px; }
+.leg-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--color-text-secondary); }
+.leg-dot { width: 10px; height: 10px; border-radius: 50%; }
+.detail-box { margin-top: 14px; padding: 12px 16px; background: var(--color-bg-secondary); border-radius: var(--radius-md); font-size: 12px; color: var(--color-text-secondary); min-height: 46px; border: 0.5px solid var(--color-border); line-height: 1.6; }
+.detail-box strong { color: var(--color-text-primary); font-size: 13px; display: block; margin-bottom: 4px; }
+.motion-wrap { display: flex; flex-direction: column; }
+.phase-hdr-m { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 4px; margin: 14px 0 12px; display: inline-block; }
+.motion-step { display: flex; gap: 14px; align-items: flex-start; }
+.step-num { width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.step-body { flex: 1; padding-bottom: 10px; }
+.step-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+.step-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.7; }
+.step-channels { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 7px; }
+.ch-tag { font-size: 10px; padding: 2px 9px; border-radius: 100px; border: 0.5px solid var(--color-border-md); color: var(--color-text-secondary); }
+.connector { width: 1px; height: 14px; background: var(--color-border-md); margin-left: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="header-title">Sample Outreach Strategy — 90-Day Example</div>
+    <div class="header-sub">Executive AI Strategy Workshop · Data Society · 73 contacts · 8 verticals</div>
+  </div>
+  <div class="tabs">
+    <button class="tab active" onclick="show('pipeline')">Contact Pipeline</button>
+    <button class="tab" onclick="show('cadence')">90-Day Cadence</button>
+    <button class="tab" onclick="show('motion')">Outreach Motion</button>
+  </div>
+</header>
+
+<main>
+  <div class="panel active" id="tab-pipeline">
+    <div class="summary-bar">
+      <div class="stat-card"><div class="num">73</div><div class="lbl">Mapped contacts</div></div>
+      <div class="stat-card"><div class="num">5</div><div class="lbl">Tier 1 (CDO/AI)</div></div>
+      <div class="stat-card"><div class="num">40</div><div class="lbl">Tier 2 (CIO/CTO)</div></div>
+      <div class="stat-card"><div class="num">28</div><div class="lbl">Senior / Director+</div></div>
+      <div class="stat-card"><div class="num">8</div><div class="lbl">Verticals</div></div>
+    </div>
+    <div class="vert-grid" id="vert-grid"></div>
+  </div>
+
+  <div class="panel" id="tab-cadence">
+    <div class="cadence-wrap">
+      <div class="cadence-grid" id="cadence-grid"></div>
+    </div>
+    <div class="tier-legend">
+      <div class="leg-item"><div class="leg-dot" style="background:#1D9E75"></div>Email</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#534AB7"></div>LinkedIn</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#0F6E56"></div>Phone / Video</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#993C1D"></div>On-site Event</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#BA7517"></div>Gift / Mailer</div>
+      <div class="leg-item"><div class="leg-dot" style="background:#185FA5"></div>Webinar</div>
+    </div>
+    <div class="detail-box" id="cad-detail">Click any touchpoint dot to see the specific action.</div>
+  </div>
+
+  <div class="panel" id="tab-motion">
+    <div class="motion-wrap" id="motion-wrap"></div>
+  </div>
+</main>
+
+<script>
+const CONTACTS = {"Financial Services":{"total":26,"T1":[{"full_name":"Orian Dagan","Title":"CDO","Organization":"ISRAEL DISCOUNT BANK LTD."},{"full_name":"Øystein Skar","Title":"Head of Analytics and Decision support","Organization":"SPAREBANK 1 NORD-NORGE"}],"T2":[{"full_name":"Andrew Mussalli","Title":"Director, IT Sourcing","Organization":"MUFG UNION BANK, N. A NY"},{"full_name":"Fares Ghanimah","Title":"IT Director","Organization":"WILLIAM BLAIR-IL"},{"full_name":"Ganesh Murugan","Title":"Director","Organization":"MUFG UNION BANK, N. A NY"},{"full_name":"Gehan Dabare","Title":"Managing Director","Organization":"MUFG UNION BANK, N. A NY"},{"full_name":"Holly Byrnes","Title":"Director","Organization":"BRANDYWINE GLOBAL-PA"},{"full_name":"Jim Riches","Title":"VP Architecture and Internet Development","Organization":"FIDELITY INVESTMENTS - MA"},{"full_name":"Jillian Krivacek","Title":"Director","Organization":"WILLIAM BLAIR-IL"},{"full_name":"John Barnhart","Title":"Director, Information Services","Organization":"AMERICAN CAST IRON PIPE CO"},{"full_name":"Saumin Patel","Title":"Vice President of Development","Organization":"BROADRIDGE FINANCIAL SOLUTIONS - NJ"},{"full_name":"Saurabh Neklikar","Title":"Director - Advanced Technology","Organization":"WILLIAM BLAIR-IL"},{"full_name":"Tom Hamilton","Title":"VP Digital Infrastructure Operations","Organization":"CHUBB CORPORATION - PA"},{"full_name":"Robert Feil","Title":"Vice President","Organization":"FEDERAL RESERVE BANK OF DALLAS"},{"full_name":"Andy Frank","Title":"Vice President","Organization":"FEDERAL RESERVE BANK OF KANSAS CITY"}],"Senior":[{"full_name":"Ajay Kambhampati","Title":"2VP Enterprise Technical Architect","Organization":"PROTECTIVE LIFE INSURANCE COMPANY"},{"full_name":"Mark Underwood","Title":"Second VP, Information Architecture","Organization":"PROTECTIVE LIFE INSURANCE COMPANY"},{"full_name":"Ge Gary Cao","Title":"VP of Insights and Analytics","Organization":"US VENTURE, INC - WI"},{"full_name":"Gretchen Horn","Title":"VP, Application Development","Organization":"BROOKFIELD PROPERTIES RETAIL"},{"full_name":"Kevin Geron","Title":"Senior Vice President Chief Technology","Organization":"FARM CREDIT SERVICES - KY"},{"full_name":"sylvain roy","Title":"AVP Business Processes","Organization":"BDC VENTURE CAPITAL"},{"full_name":"Dave Gingerich","Title":"SVP IT - Infrastructure","Organization":"RR DONNELLEY & SONS - IL"},{"full_name":"Greg Compton","Title":"VP IT Application Services","Organization":"SERTA SIMMONS BEDDING, LLC"}]},"Healthcare & Life Sciences":{"total":6,"T1":[],"T2":[{"full_name":"Andre Holanda","Title":"Latin America IT Director","Organization":"GLAXOSMITHKLINE BRASIL"},{"full_name":"Erwin Van Hout","Title":"Chief Technology Officer","Organization":"HOSPITAL FOR SICK CHILDREN"},{"full_name":"Hussein Syed","Title":"Chief Information Security Officer","Organization":"RWJ BARNABAS HEALTH SYSTEM - NJ"},{"full_name":"Ryan Morris","Title":"Chief Technology Officer","Organization":"OFFICE OF STATEWIDE HEALTH P&D - CA"}],"Senior":[{"full_name":"Huzefa Shakir","Title":"Director - Data Science and Analytics","Organization":"NABORS INDUSTRIES INC."},{"full_name":"Murugan Killada","Title":"Executive Director","Organization":"NYC DEPT OF CONSUMER AFFAIRS"}]},"Energy & Chemicals":{"total":8,"T1":[{"full_name":"David Asiala","Title":"Chief Data Officer","Organization":"DOW CHEMICAL - MICH"},{"full_name":"Steven Smith","Title":"Director Analytics","Organization":"AIR PRODUCTS & CHEMICALS - PA"},{"full_name":"Huzefa Shakir","Title":"Director - Data Science and Analytics","Organization":"NABORS INDUSTRIES INC."}],"T2":[{"full_name":"edgardo suarez","Title":"Chief IT Architect Americas Zone","Organization":"AIR LIQUIDE - TX"},{"full_name":"Joe Vitucci","Title":"Associate Director in IT","Organization":"KAO - OH"},{"full_name":"Jacques Renaux","Title":"Director IT LNA","Organization":"LHOIST NORTH AMERICA"},{"full_name":"Deepak Kunavarapu","Title":"Director, Enterprise Architect","Organization":"SERTA SIMMONS BEDDING, LLC"}],"Senior":[{"full_name":"Ge Gary Cao","Title":"VP of Insights and Analytics","Organization":"US VENTURE, INC - WI"}]},"Manufacturing & Industrials":{"total":9,"T1":[],"T2":[{"full_name":"Gerhard Schauer","Title":"Director Support Center","Organization":"ZF FRIEDRICHSHAFEN AG"},{"full_name":"John Fox","Title":"Director, Enterprise Architecture","Organization":"MSC INDUSTRIAL DIRECT - NY"},{"full_name":"John Barnhart","Title":"Director, Information Services","Organization":"AMERICAN CAST IRON PIPE CO"},{"full_name":"Manohar Mandi","Title":"Director of Enterprise Architecture","Organization":"NORTHWEST NATURAL GAS - OR"},{"full_name":"Sudharshan Narasimha Murthy","Title":"Director, Business Intelligence","Organization":"ARRIS INC - GA"},{"full_name":"Stephen Gabor","Title":"Director, Analytics Solutions","Organization":"A.O. SMITH - TN"},{"full_name":"Wael Aoudi","Title":"Director, Infrastructure Services","Organization":"A.O. SMITH - TN"}],"Senior":[{"full_name":"Don McCartney","Title":"VP Ent Architect","Organization":"OSHKOSH CORPORATION - WI"},{"full_name":"Greg Compton","Title":"VP IT Application Services","Organization":"SERTA SIMMONS BEDDING, LLC"}]},"Retail & CPG":{"total":9,"T1":[],"T2":[{"full_name":"Henrik Amsinck","Title":"CIO","Organization":"LEGO SYSTEM AS - DENMARK"},{"full_name":"Jennifer Martinez","Title":"Director, Enterprise Data Capabilities","Organization":"GENERAL MILLS - MN"},{"full_name":"Karen Wight","Title":"Director, IT Solutions & Support","Organization":"MICHAELS STORES - TX"},{"full_name":"Naveen Thamballapalle","Title":"Director-Digital & Web Development","Organization":"KOHLER COMPANY"},{"full_name":"Troy Hiltbrand","Title":"Chief Information Officer","Organization":"KYANI, INC."}],"Senior":[{"full_name":"Don McCartney","Title":"VP Ent Architect","Organization":"OSHKOSH CORPORATION - WI"},{"full_name":"Chris Judson","Title":"VP of Engineering","Organization":"CHOICE HOTELS - AZ"},{"full_name":"Matt Vandenbush","Title":"VP of IT","Organization":"BRADY CORPORATION - WI"},{"full_name":"Srikanth Victory","Title":"Global Director of Enterprise Analytics","Organization":"KIMBERLY CLARK - GEORGIA"}]},"Technology":{"total":4,"T1":[],"T2":[{"full_name":"Mitchell Kleiman","Title":"Technical Director, Solutions Architect","Organization":"CHARLES SCHWAB & CO INC - CA (IT)"},{"full_name":"Mike McCalmont","Title":"CIO","Organization":"VERSO CORPORATION OH"}],"Senior":[{"full_name":"Dan Koellhofer","Title":"Chief Innovation Officer","Organization":"FIRST ADVANTAGE"},{"full_name":"Ge Gary Cao","Title":"VP of Insights and Analytics","Organization":"US VENTURE, INC - WI"}]},"Telecommunications":{"total":4,"T1":[],"T2":[{"full_name":"Krishnan Venkatasubramanian","Title":"Head of IT Architecture","Organization":"SKY DEUTSCHLAND FERNSEHEN GMBH & KG"}],"Senior":[{"full_name":"Andrew Burrell","Title":"Head of Marketing, Ultra Broadband & Analytics","Organization":"NOKIA SOLUTIONS & NETWORKS UK LIMITED"},{"full_name":"Thuy Ha","Title":"VP - Product Management","Organization":"CENTURYLINK - IT"},{"full_name":"Stefan Rank","Title":"Director of Solutions Architecture","Organization":"DHL EXEL SUPPLY CHAIN - OH"}]},"Transportation & Logistics":{"total":6,"T1":[],"T2":[{"full_name":"Jerry Freeman","Title":"Director of Applications/PMO","Organization":"HILLSBOROUGH COUNTY AVIATION"},{"full_name":"Reggie Matela","Title":"Director Technology and Telecommunications","Organization":"METROPOLITAN TRANSIT AUTHORITY - NY/NJ"},{"full_name":"Cedric Lab","Title":"Head of Information Systems","Organization":"T-L - TRANSPORT PUBLICS"},{"full_name":"Stephan Nadeau","Title":"CTO","Organization":"Via Rail Canada"}],"Senior":[{"full_name":"Shawna Martin","Title":"SVP, Global Information Technology","Organization":"JONES LANG LASALLE NORTH AMERICA"},{"full_name":"Rory Wickham","Title":"Director","Organization":"HILLSBOROUGH COUNTY AVIATION"}]}};
+
+const CADENCE = [
+  { label: 'Email', color: '#1D9E75', touches: {1:'Intro: Executive AI Strategy Workshop capability brief — hook tied to vertical-specific AI challenge',3:'Follow-up: attach exec AI ROI one-pager',5:'Personalized insight — industry-specific AI maturity framing',7:'Mid-cadence: share AI workforce gap report',9:'Re-engage: case study from similar org in their vertical',11:'"What a 90-day AI readiness assessment looks like" — content email',13:'Close: propose discovery call + formal meeting invite'} },
+  { label: 'LinkedIn', color: '#534AB7', touches: {1:"Connect + comment on target's recent post to open the relationship",2:'Publish: "What separates AI-ready executives from the rest"',4:'Engage via DM — invite to upcoming webinar',6:'Share vertical-relevant AI piece, tag 2–3 target contacts',8:'Publish: "Executive AI Strategy Workshop outcomes by industry"',10:'React to and amplify target leader content — stay visible',12:'CDO Summit recap post — retag contacts met in person'} },
+  { label: 'Phone / Video', color: '#0F6E56', touches: {2:'Warm discovery call — org readiness and AI maturity needs assessment',6:'Follow-up call — proposal walkthrough and fit conversation',10:'Champion call — objection handling and stakeholder mapping',13:'Close call — confirm next step, meeting, or pilot date'} },
+  { label: 'On-site Event', color: '#993C1D', touches: {4:'CDO Leadership Summit (Atlanta) — prioritize T1 contacts in person',9:'Industry vertical event or executive roundtable sponsorship',13:'Final on-site QBR or Executive AI Workshop demo session'} },
+  { label: 'Gift / Mailer', color: '#BA7517', touches: {1:"Send: AI Leader's Playbook or branded Data Society resource kit",7:'Mid-cadence: custom AI maturity benchmark report for their vertical',12:'Close gift: personalized thank-you + Data Society leave-behind'} },
+  { label: 'Webinar', color: '#185FA5', touches: {3:'"AI Readiness for the $500M–$2B Enterprise" — live webinar invite',7:'"Building AI-Ready Executive Teams" — co-hosted session',11:'"Measuring ROI of Executive AI Strategy Programs" — on-demand release'} },
+];
+
+const MOTION = [
+  { phase: 'Phase 1 — Awareness (Weeks 1–4)', color: '#0F6E56', bg: '#E1F5EE', steps: [
+    { num:1, title:'Segment and sequence your 73 contacts', desc:'T1 contacts (5 CDO/AI leaders) get first-touch in week 1 — direct email + LinkedIn connect simultaneously. T2 CIOs/CTOs follow week 2. Senior directors receive a social-first, lower-friction entry before any direct ask.', channels:['Email','LinkedIn','Gift / Mailer'] },
+    { num:2, title:'Open on two parallel tracks', desc:"Track A: Direct email to T1/T2 introducing the Executive AI Strategy Workshop with a vertical-specific hook. Track B: LinkedIn connect and comment — warm the relationship before asking for time.", channels:['Email','LinkedIn','Phone / Video'] },
+    { num:3, title:'Warm with content', desc:'Drop a webinar invite into the sequence — gives a non-committal next step that surfaces intent. Send the capability brief as a follow-up email attachment. No ask yet.', channels:['Email','Webinar'] },
+    { num:4, title:'CDO Leadership Summit — highest-leverage touchpoint', desc:'Priority: meet Mustafa, Kara, and any T1 contacts physically present. A 10-minute in-person conversation moves the relationship further than three email exchanges. Come with a leave-behind and a specific question about their AI roadmap.', channels:['On-site Event','Phone / Video'] },
+  ]},
+  { phase: 'Phase 2 — Engagement (Weeks 5–9)', color: '#534AB7', bg: '#EEEDFE', steps: [
+    { num:5, title:'Shift from capability to insight', desc:"Emails move from 'here's what we do' to 'here's what we're seeing in your vertical.' Reference something specific — a regulatory pressure, a competitor move, a workforce gap that maps to the workshop's value.", channels:['Email','LinkedIn'] },
+    { num:6, title:'First phone / video outreach', desc:'Call T1 and warm T2 contacts for a 20-minute discovery conversation — not a pitch. Listen for: current AI maturity, who owns the decision, what\'s blocking progress. This call qualifies the contact and shapes your proposal.', channels:['Phone / Video','Email'] },
+    { num:7, title:'Mid-cadence value drop', desc:'Send a custom AI maturity benchmark report for their specific vertical. This is the differentiator — it shows you did the work before asking for anything. Pair with a webinar co-host invitation for high-engagement contacts.', channels:['Email','Gift / Mailer','Webinar'] },
+    { num:9, title:'Vertical event or roundtable', desc:'For Financial Services, Manufacturing, or Healthcare contacts — identify and attend one vertical-specific summit. Warm meetings close faster. If no event available, schedule a virtual executive roundtable and invite 3–5 engaged contacts.', channels:['On-site Event','LinkedIn'] },
+  ]},
+  { phase: 'Phase 3 — Conversion (Weeks 10–13)', color: '#993C1D', bg: '#FAECE7', steps: [
+    { num:10, title:'Re-engage quiet contacts', desc:'Anyone who opened emails but didn\'t respond gets a case study email: "How [comparable org] ran an Executive AI Strategy Workshop in Q1 — outcomes at 30/60/90 days." Make the value concrete and time-bound.', channels:['Email','Phone / Video'] },
+    { num:11, title:'Final content push', desc:'Release or share the on-demand session on measuring ROI of AI strategy programs. This resurfaces your value and flags who is still actively considering. Follow open/view signals within 48 hours.', channels:['Webinar','LinkedIn'] },
+    { num:12, title:'Initiate close sequence', desc:"For T1 contacts who engaged: LinkedIn DM + personalized leave-behind. For T2: phone close call with a specific proposal or date option. Don't leave the next step open-ended — propose something concrete.", channels:['Phone / Video','Gift / Mailer','LinkedIn'] },
+    { num:13, title:'Secure the meeting or pilot', desc:'Final call or on-site to confirm next step — discovery call, workshop pilot date, or formal proposal review. Target: 8–12 meetings booked from 73 contacts over 90 days (10–16% conversion from cold outreach is realistic for this tier).', channels:['Phone / Video','On-site Event','Email'] },
+  ]},
+];
+
+function show(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('active',['pipeline','cadence','motion'][i]===name));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('active',['tab-pipeline','tab-cadence','tab-motion'][i]==='tab-'+name));
+}
+
+function buildPipeline() {
+  const grid = document.getElementById('vert-grid');
+  Object.entries(CONTACTS).sort((a,b)=>b[1].total-a[1].total).forEach(([vert,data])=>{
+    const t1=(data.T1||[]).length,t2=(data.T2||[]).length,sr=(data.Senior||[]).length;
+    const row=document.createElement('div'); row.className='vert-row';
+    const all=[...(data.T1||[]).map(c=>({...c,tier:'T1'})),...(data.T2||[]).map(c=>({...c,tier:'T2'})),...(data.Senior||[]).map(c=>({...c,tier:'Senior'}))];
+    row.innerHTML=`<div class="vert-header">
+      <span class="vert-name">${vert}</span>
+      <span class="vert-meta">
+        ${t1>0?`<span class="tier-pill t1">T1 ×${t1}</span>`:''}
+        ${t2>0?`<span class="tier-pill t2">T2 ×${t2}</span>`:''}
+        ${sr>0?`<span class="tier-pill senior">Sr ×${sr}</span>`:''}
+        <span class="count-badge">${data.total} contacts ▾</span>
+      </span>
+    </div>
+    <div class="contact-table">
+      ${all.map(c=>`<div class="contact-row">
+        <span class="tier-pill ${c.tier.toLowerCase()}" style="flex-shrink:0;margin-top:1px">${c.tier}</span>
+        <span class="c-name">${c.full_name}</span>
+        <span class="c-title">${c.Title||'—'}</span>
+        <span class="c-org">${c.Organization}</span>
+      </div>`).join('')}
+    </div>`;
+    row.querySelector('.vert-header').addEventListener('click',()=>{row.classList.toggle('open');row.querySelector('.contact-table').classList.toggle('open');});
+    grid.appendChild(row);
+  });
+}
+
+function buildCadence() {
+  const grid=document.getElementById('cadence-grid');
+  const ph=document.createElement('div'); ph.className='phase-hdr';
+  ph.innerHTML='<div class="phase-cell ph1">Phase 1 — Awareness</div><div class="phase-cell ph2">Phase 2 — Engagement</div><div class="phase-cell ph3">Phase 3 — Conversion</div>';
+  grid.appendChild(ph);
+  const wh=document.createElement('div'); wh.className='week-hdr';
+  for(let w=1;w<=13;w++){const d=document.createElement('div');d.className='wk';d.textContent='W'+w;wh.appendChild(d);}
+  grid.appendChild(wh);
+  CADENCE.forEach(ch=>{
+    const row=document.createElement('div'); row.className='cad-row';
+    const lbl=document.createElement('div'); lbl.className='cad-lbl'; lbl.textContent=ch.label;
+    row.appendChild(lbl);
+    for(let w=1;w<=13;w++){
+      const cell=document.createElement('div');
+      if(ch.touches[w]){
+        cell.className='cad-cell has-touch';
+        const dot=document.createElement('div'); dot.className='dot'; dot.style.background=ch.color;
+        cell.appendChild(dot);
+        const a=ch.touches[w],l=ch.label,wk=w;
+        cell.addEventListener('click',()=>{document.getElementById('cad-detail').innerHTML=`<strong>Week ${wk} — ${l}</strong>${a}`;});
+      } else { cell.className='cad-cell'; }
+      row.appendChild(cell);
+    }
+    grid.appendChild(row);
+  });
+}
+
+function buildMotion() {
+  const wrap=document.getElementById('motion-wrap');
+  MOTION.forEach(phase=>{
+    const phh=document.createElement('div'); phh.className='phase-hdr-m';
+    phh.style.cssText=`color:${phase.color};background:${phase.bg};`;
+    phh.textContent=phase.phase; wrap.appendChild(phh);
+    phase.steps.forEach((step,i)=>{
+      const ms=document.createElement('div'); ms.className='motion-step';
+      ms.innerHTML=`<div class="step-num" style="background:${phase.bg};color:${phase.color}">${step.num}</div>
+        <div class="step-body">
+          <div class="step-title">${step.title}</div>
+          <div class="step-desc">${step.desc}</div>
+          <div class="step-channels">${step.channels.map(c=>`<span class="ch-tag">${c}</span>`).join('')}</div>
+        </div>`;
+      wrap.appendChild(ms);
+      if(i<phase.steps.length-1){const conn=document.createElement('div');conn.className='connector';wrap.appendChild(conn);}
+    });
+  });
+}
+
+buildPipeline(); buildCadence(); buildMotion();
+</script>
+</body>
+</html>

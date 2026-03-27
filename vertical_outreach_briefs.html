@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Executive AI Strategy Workshop — Vertical Outreach Briefs</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #ffffff;
+  --bg-secondary: #f5f4f0;
+  --text-primary: #1a1a18;
+  --text-secondary: #5c5b56;
+  --text-tertiary: #9c9a92;
+  --border: rgba(0,0,0,0.10);
+  --border-md: rgba(0,0,0,0.18);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #18181a;
+    --bg-secondary: #222224;
+    --text-primary: #e8e6de;
+    --text-secondary: #9c9a92;
+    --text-tertiary: #5c5b56;
+    --border: rgba(255,255,255,0.08);
+    --border-md: rgba(255,255,255,0.16);
+  }
+}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap');
+body { font-family: 'DM Sans', 'Helvetica Neue', sans-serif; background: var(--bg); color: var(--text-primary); min-height: 100vh; }
+
+header { padding: 28px 36px 20px; border-bottom: 0.5px solid var(--border); }
+.header-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 6px; }
+.header-title { font-size: 20px; font-weight: 600; letter-spacing: -.02em; color: var(--text-primary); }
+.header-sub { font-size: 12px; color: var(--text-tertiary); margin-top: 4px; }
+
+.vt-tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 20px 36px 0; }
+.vt-tab { font-size: 11px; font-weight: 500; padding: 6px 14px; border-radius: 100px; border: 0.5px solid var(--border-md); background: none; cursor: pointer; color: var(--text-secondary); transition: all .15s; font-family: inherit; }
+.vt-tab.active { background: var(--text-primary); color: var(--bg); border-color: var(--text-primary); }
+.vt-tab:hover:not(.active) { border-color: var(--text-primary); color: var(--text-primary); }
+
+main { padding: 24px 36px 60px; max-width: 960px; }
+.brief { display: none; }
+.brief.active { display: block; }
+
+.brief-header { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 0.5px solid var(--border); }
+.brief-name { font-size: 22px; font-weight: 600; letter-spacing: -.02em; margin-bottom: 5px; }
+.brief-tagline { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+.section-label { font-size: 10px; font-weight: 500; letter-spacing: .07em; text-transform: uppercase; color: var(--text-tertiary); margin-bottom: 10px; margin-top: 22px; }
+
+.pressures { display: flex; flex-direction: column; gap: 8px; }
+.pressure-item { display: flex; gap: 10px; align-items: flex-start; }
+.pressure-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; margin-top: 6px; }
+.pressure-text { font-size: 13px; color: var(--text-secondary); line-height: 1.65; }
+
+.positioning-box { padding: 14px 16px; border-left: 3px solid; margin-top: 8px; }
+.positioning-text { font-size: 13px; line-height: 1.75; color: var(--text-primary); }
+
+.touches-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.touch-card { background: var(--bg); border: 0.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.touch-header { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 0.5px solid var(--border); background: var(--bg-secondary); }
+.touch-channel { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+.touch-type { font-size: 10px; padding: 2px 8px; border-radius: 100px; font-weight: 500; margin-left: auto; }
+.touch-body { padding: 12px 14px; }
+.touch-artifact { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 5px; }
+.touch-detail { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+
+.contacts-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.contact-chip { font-size: 11px; padding: 4px 10px; border-radius: 100px; background: var(--bg-secondary); color: var(--text-secondary); border: 0.5px solid var(--border); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-eyebrow">Data Society · Executive AI Strategy Workshop</div>
+  <div class="header-title">Vertical outreach briefs</div>
+  <div class="header-sub">Sector-specific AI pressures, workshop positioning, and bespoke channel touches</div>
+</header>
+
+<div class="vt-tabs" id="vt-tabs"></div>
+<main><div id="briefs-container"></div></main>
+
+<script>
+const VERTICALS = [
+  {
+    id:'fin', name:'Financial Services',
+    color:'#1D9E75', bgColor:'#E1F5EE',
+    tagline:'26 contacts · Highest T1/T2 density · Regulatory pressure creating urgency around AI governance',
+    pressures:[
+      'AI governance and model risk management requirements from OCC, Fed, and SEC are forcing exec teams to formalize AI strategy before they\'re ready',
+      'Competitors deploying LLMs for underwriting, fraud, and customer intelligence — board-level pressure to respond with a coherent strategy',
+      'Data and AI talent gap widening; workforce upskilling is now a retention and competitive issue, not just an L&D line item',
+    ],
+    positioning:'Position the workshop as the fastest path from AI curiosity to a defensible, board-ready AI strategy — with governance built in from day one. Lead with risk reduction, not innovation.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"Your regulators are watching your AI strategy"', detail:'Subject line references OCC/Fed AI guidance issued in 2024. Body maps the workshop to the three things their compliance team is asking for: documented AI governance, explainability frameworks, and exec-level accountability.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "What every bank CDO got wrong about AI strategy in 2024"', detail:'Positions Data Society as the practitioner perspective, not vendor content. Tag 2–3 target contacts. Purpose is to surface on their feed before the email lands.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'"The AI Governance Playbook for Financial Leaders"', detail:'A bound, branded leave-behind. Cover references their specific regulatory environment. Inside: a one-page AI maturity self-assessment they can use with their own team.'},
+      {channel:'On-site', type:'Event angle', artifact:'Financial Services CDO roundtable — sponsor or co-host', detail:'Invite 4–6 of your FS contacts to a hosted dinner or breakfast session framed as peer exchange, not a pitch. Workshop becomes the natural follow-on conversation.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"Walk me through your current AI governance structure"', detail:'Opens the call by asking about their existing structure, not selling. The gap between their answer and where they need to be is the pitch. Workshop fills that gap.'},
+    ],
+    contacts:['Orian Dagan · CDO, Israel Discount Bank','Øystein Skar · Head of Analytics, SpareBank','Jim Riches · VP, Fidelity Investments','Saumin Patel · VP, Broadridge Financial','Tom Hamilton · VP, Chubb Corporation'],
+  },
+  {
+    id:'hls', name:'Healthcare & Life Sciences',
+    color:'#185FA5', bgColor:'#E6F1FB',
+    tagline:'6 contacts · Strong CTO presence · AI in clinical and operational contexts creating dual urgency',
+    pressures:[
+      'FDA guidance on AI/ML-based software as a medical device (SaMD) is forcing execs to formalize AI decision-making frameworks',
+      'Operational AI (scheduling, supply chain, revenue cycle) moving faster than governance can keep up',
+      'Workforce is AI-skeptical — clinical and administrative staff need structured upskilling before adoption sticks',
+    ],
+    positioning:'Lead with patient outcomes and operational safety, not efficiency. The workshop becomes the mechanism for aligning clinical, operational, and IT leadership on a single AI strategy before a compliance event forces it.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"Your AI strategy is moving faster than your governance"', detail:'Acknowledges that most health systems are already piloting AI — the problem isn\'t starting, it\'s having a strategy that holds up. Workshop is the structured answer.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "Why healthcare AI pilots fail at scale — and what execs can do about it"', detail:'Frames the adoption gap as a leadership alignment problem, not a technical one. Surfaces Data Society as the executive readiness partner, not a training vendor.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'Case study: AI strategy implementation in a regional health system', detail:'One-page, print-ready. Shows a before/after on exec alignment, governance structure, and workforce readiness. Speaks their language — not data science, but operational outcomes.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"Who in your org owns the AI roadmap today?"', detail:'This question almost always surfaces a gap — ownership is fragmented between IT, clinical informatics, and the CMO. Workshop is positioned as the convening mechanism.'},
+      {channel:'Webinar', type:'Invite angle', artifact:'"AI Readiness for Health System Leaders" — invite-only session', detail:'Frame as a peer session with 8–10 health system execs. Not a webinar, a working conversation. Data Society facilitates; contacts leave with a shareable framework.'},
+    ],
+    contacts:['Erwin Van Hout · CTO, Hospital for Sick Children','Hussein Syed · CISO, RWJ Barnabas Health','Ryan Morris · CTO, CA Health Planning','Andre Holanda · IT Director, GSK Brasil'],
+  },
+  {
+    id:'energy', name:'Energy & Chemicals',
+    color:'#BA7517', bgColor:'#FAEEDA',
+    tagline:'8 contacts · Strongest T1 density (3 CDO/Analytics leaders) · Operational AI adoption outpacing strategy',
+    pressures:[
+      'Predictive maintenance, supply chain optimization, and safety monitoring AI are deployed but ungoverned — liability exposure is growing',
+      'Energy transition pressures forcing rapid workforce reskilling as roles change faster than training programs can respond',
+      'CDOs and analytics leaders are being asked to own AI strategy without executive alignment or budget clarity',
+    ],
+    positioning:'Lead with operational risk and workforce continuity. The workshop gives CDOs and analytics leaders the executive alignment they need to move from pilot to enterprise-scale AI — with a governance layer that satisfies the board.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"Your AI pilots are running. Your strategy isn\'t."', detail:'Acknowledges the deployment reality in energy/chemicals. Most orgs have 3–8 active AI pilots with no governing framework connecting them. Workshop builds that framework.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "The difference between an AI pilot and an AI strategy — and why it matters in 2025"', detail:'Targets CDOs and analytics directors specifically. Frames the workshop as the bridge between what\'s already deployed and a defensible enterprise strategy.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'AI Maturity Benchmark: Energy & Chemicals Sector', detail:'Proprietary-feeling benchmark report showing where energy sector orgs typically are at each stage of AI maturity. They self-score; the gap to next level is the workshop pitch.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"How many active AI initiatives does your org have right now — and who\'s governing them?"', detail:'Almost always surfaces fragmentation. Two or three initiatives with no single owner, no shared framework. Workshop becomes the governance architecture session they don\'t have.'},
+      {channel:'On-site', type:'Event angle', artifact:'CERAWeek or ADIPEC — targeted meeting requests with T1 contacts', detail:'CDOs and analytics directors from energy are concentrated at these two events. A 20-minute coffee conversation here outweighs three email sequences.'},
+    ],
+    contacts:['David Asiala · CDO, Dow Chemical','Steven Smith · Director Analytics, Air Products','Huzefa Shakir · Director Data Science, Nabors','Edgardo Suarez · Chief IT Architect, Air Liquide'],
+  },
+  {
+    id:'mfg', name:'Manufacturing & Industrials',
+    color:'#534AB7', bgColor:'#EEEDFE',
+    tagline:'9 contacts · T2-heavy (7 Directors) · AI adoption driven by ops efficiency; exec alignment lagging',
+    pressures:[
+      'Shop floor AI (quality control, predictive maintenance, process optimization) is being driven by operations, not IT — creating a strategy vacuum at the exec level',
+      'Supply chain disruption has accelerated AI experimentation without governance; CFOs now asking hard questions about ROI and risk',
+      'Workforce transformation pressure: skilled trades roles shifting, requiring structured upskilling frameworks that don\'t exist yet',
+    ],
+    positioning:'Lead with CFO-ready ROI framing. Manufacturing execs respond to outcomes over vision — position the workshop as the mechanism for turning scattered AI initiatives into a governed, measurable enterprise strategy with a dollar figure attached.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"What\'s the ROI on your AI initiatives — and can you prove it?"', detail:'Direct CFO-pressure framing. Most manufacturing orgs have AI deployed but no measurement framework. Workshop produces the governance and measurement architecture they\'re missing.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "Why manufacturing AI initiatives stall at year two — and the exec decision that fixes it"', detail:'Targets the Director-level contacts who are in the middle — technically running AI, not yet getting exec buy-in. Positions workshop as the exec alignment session.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'"AI Strategy ROI Calculator" — branded leave-behind tool', detail:'A simple one-page framework for calculating AI program ROI across three dimensions: efficiency, quality, and workforce. Doubles as a pre-workshop self-assessment.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"How is your exec team currently measuring AI program success?"', detail:'Opens the measurement gap. If they can\'t answer clearly, the workshop becomes the place to build that framework. Works especially well with Directors reporting up to a skeptical CFO.'},
+      {channel:'Webinar', type:'Invite angle', artifact:'"From pilot to enterprise: AI strategy for industrial leaders"', detail:'Co-host with an industry association (NAM, SME) for credibility. Invite Director-level contacts as the audience; position the workshop as the hands-on follow-on.'},
+    ],
+    contacts:['Don McCartney · VP, Oshkosh Corporation','Greg Compton · VP IT, Serta Simmons','Gerhard Schauer · Director, ZF Friedrichshafen','Sudharshan Murthy · Director BI, Arris Inc','Stephen Gabor · Director Analytics, A.O. Smith'],
+  },
+  {
+    id:'retail', name:'Retail & CPG',
+    color:'#D85A30', bgColor:'#FAECE7',
+    tagline:'9 contacts · Mix of CIOs and VP-level · AI adoption driven by personalization and supply chain; workforce gap emerging',
+    pressures:[
+      'Personalization and demand forecasting AI is table stakes — competition is now in speed of adoption and quality of exec decision-making around AI',
+      'Generative AI is entering marketing, merchandising, and creative workflows faster than HR and legal can create guardrails',
+      'Workforce readiness is the hidden blocker — frontline and mid-level employees are not prepared to work alongside AI systems',
+    ],
+    positioning:'Lead with competitive urgency and speed-to-readiness. Retail/CPG execs move fast — position the workshop as the 90-day path to an AI strategy that keeps pace with consumer behavior shifts and doesn\'t get stuck in IT.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"Your competitors finished their AI strategy. Yours is still in committee."', detail:'Urgency framing specific to retail — where speed is everything. Names a real competitive dynamic. Workshop is the accelerant that gets exec alignment in 90 days, not 18 months.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "The retail AI gap isn\'t in the technology — it\'s in the executive layer"', detail:'Positions the bottleneck correctly for this audience. Tech is deployed; the problem is exec alignment and workforce readiness. That\'s exactly what the workshop addresses.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'"Retail AI Readiness: Where are you vs. the category leaders?"', detail:'Benchmark framing with retail-specific metrics: personalization maturity, AI governance score, workforce readiness index. They self-assess; the gap drives the conversation.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"Is your AI strategy owned by IT, marketing, or the CEO — and does everyone agree?"', detail:'In retail, AI ownership is almost always contested. Surfacing that misalignment in the first call makes the workshop the obvious neutral convening space.'},
+      {channel:'On-site', type:'Event angle', artifact:'NRF or Groceryshop — targeted roundtable for invited contacts', detail:'Retail execs cluster at 2–3 annual events. A hosted breakfast for 6–8 invited contacts, framed as peer exchange on AI strategy, creates the relationship before the ask.'},
+    ],
+    contacts:['Henrik Amsinck · CIO, LEGO','Jennifer Martinez · Director, General Mills','Karen Wight · Director IT, Michaels Stores','Srikanth Victory · Director Analytics, Kimberly-Clark','Chris Judson · VP Engineering, Choice Hotels'],
+  },
+  {
+    id:'tl', name:'Transportation & Logistics',
+    color:'#0F6E56', bgColor:'#E1F5EE',
+    tagline:'6 contacts · CTO/Director-heavy · Route optimization and predictive ops AI deployed; governance thin',
+    pressures:[
+      'Route optimization, predictive maintenance, and demand forecasting AI is deployed at scale — but exec teams lack a framework for governing it or expanding it responsibly',
+      'Labor disruption and automation anxiety creating workforce tension — AI strategy needs a human capital component to land internally',
+      'Safety and regulatory exposure from autonomous systems and AI-assisted dispatch decisions is forcing board-level attention to AI risk',
+    ],
+    positioning:'Lead with operational resilience and safety governance. T&L execs are pragmatic — they\'ve already bet on AI operationally. The workshop builds the governance and workforce framework that makes those bets defensible at the board level.',
+    touches:[
+      {channel:'Email', type:'Opening hook', artifact:'"You\'ve deployed AI across your network. Now what does your board want to know?"', detail:'Meets them where they are — operational AI is real. The gap is governance, explainability, and workforce readiness. Workshop builds the board-ready strategy layer.'},
+      {channel:'LinkedIn', type:'Content play', artifact:'Post: "The logistics AI question no one is asking: what happens when it fails?"', detail:'Governance and risk framing — resonates with CTOs and Directors who are fielding questions from legal and risk after AI-assisted decisions go wrong.'},
+      {channel:'Mailer', type:'Physical touch', artifact:'"AI Governance for Logistics Leaders" — one-page framework card', detail:'Durable, practical format. Five questions every T&L exec should be able to answer about their AI stack. The workshop answers all five.'},
+      {channel:'Phone', type:'Discovery frame', artifact:'"Who signs off on AI-assisted operational decisions in your org today?"', detail:'Accountability question. In most T&L orgs the answer is unclear — decisions happen algorithmically with no exec ownership. That\'s the exact problem the workshop solves.'},
+      {channel:'Webinar', type:'Invite angle', artifact:'"AI Strategy for Logistics Leaders: From Deployment to Governance"', detail:'Partner with a logistics association (CLM, CSCMP) for reach. Frame as practitioner-to-practitioner, not vendor content. Workshop is the natural next step for engaged attendees.'},
+    ],
+    contacts:['Shawna Martin · SVP IT, JLL','Stephan Nadeau · CTO, Via Rail Canada','Reggie Matela · Director Technology, MTA NY/NJ','Jerry Freeman · Director IT, Hillsborough Aviation'],
+  },
+];
+
+const TYPE_COLORS = {
+  'Opening hook':{bg:'#EEEDFE',color:'#3C3489'},
+  'Content play':{bg:'#E6F1FB',color:'#0C447C'},
+  'Physical touch':{bg:'#FAEEDA',color:'#633806'},
+  'Event angle':{bg:'#FAECE7',color:'#712B13'},
+  'Discovery frame':{bg:'#E1F5EE',color:'#085041'},
+  'Invite angle':{bg:'#E6F1FB',color:'#0C447C'},
+};
+
+function buildTabs() {
+  const el = document.getElementById('vt-tabs');
+  VERTICALS.forEach((v,i) => {
+    const btn = document.createElement('button');
+    btn.className = 'vt-tab'+(i===0?' active':'');
+    btn.textContent = v.name;
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.vt-tab').forEach(t=>t.classList.remove('active'));
+      document.querySelectorAll('.brief').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('brief-'+v.id).classList.add('active');
+    });
+    el.appendChild(btn);
+  });
+}
+
+function buildBriefs() {
+  const container = document.getElementById('briefs-container');
+  VERTICALS.forEach((v,vi) => {
+    const brief = document.createElement('div');
+    brief.className = 'brief'+(vi===0?' active':'');
+    brief.id = 'brief-'+v.id;
+
+    const pressures = v.pressures.map(p=>`<div class="pressure-item"><div class="pressure-dot" style="background:${v.color}"></div><div class="pressure-text">${p}</div></div>`).join('');
+
+    const touches = v.touches.map(t => {
+      const tc = TYPE_COLORS[t.type]||{bg:'#F1EFE8',color:'#444441'};
+      return `<div class="touch-card">
+        <div class="touch-header">
+          <div style="width:8px;height:8px;border-radius:50%;background:${v.color};flex-shrink:0"></div>
+          <span class="touch-channel">${t.channel}</span>
+          <span class="touch-type" style="background:${tc.bg};color:${tc.color}">${t.type}</span>
+        </div>
+        <div class="touch-body">
+          <div class="touch-artifact">${t.artifact}</div>
+          <div class="touch-detail">${t.detail}</div>
+        </div>
+      </div>`;
+    }).join('');
+
+    const chips = v.contacts.map(c=>`<span class="contact-chip">${c}</span>`).join('');
+
+    brief.innerHTML = `
+      <div class="brief-header">
+        <div class="brief-name" style="color:${v.color}">${v.name}</div>
+        <div class="brief-tagline">${v.tagline}</div>
+      </div>
+      <div class="section-label">Current AI pressures</div>
+      <div class="pressures">${pressures}</div>
+      <div class="section-label">Workshop positioning</div>
+      <div class="positioning-box" style="background:${v.bgColor};border-left-color:${v.color}">
+        <div class="positioning-text">${v.positioning}</div>
+      </div>
+      <div class="section-label">Bespoke outreach touches</div>
+      <div class="touches-grid">${touches}</div>
+      <div class="section-label">Key contacts in this vertical</div>
+      <div class="contacts-bar">${chips}</div>
+    `;
+    container.appendChild(brief);
+  });
+}
+
+buildTabs();
+buildBriefs();
+</script>
+</body>
+</html>
